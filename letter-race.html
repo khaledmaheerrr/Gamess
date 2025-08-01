@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تحدي الحروف - أسئلة وأجوبة</title>
+  <style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+  height: 100dvh; /* Use dynamic viewport height for mobile browsers */
+  overflow: hidden; /* Prevent any scrolling */
+}
+
+body {
+  background: linear-gradient(135deg, #fdf3c3, #e1d6fa, #cdf9cc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  direction: rtl;
+  position: relative;
+  padding: 0; /* Ensure no outer spacing */
+}
+
+.container {
+  background: #fff;
+  color: #2f3a20;
+  width: 92%; /* ↓ من 100% إلى 92% */
+  max-width: 520px; /* ↓ من 600px إلى 520px */
+  height: auto; /* ↓ من 100% إلى 95% */
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(142, 68, 173, 0.4);
+  padding: 20px 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+  width: 100%;
+  flex-shrink: 1;
+}
+
+.letters-grid div {
+  background-color: #d1b2f7;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #7e4896;
+  cursor: pointer;
+  height: 50px;
+  box-shadow: 0 4px 12px rgba(126,72,150,0.2);
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.letters-grid div:hover:not(.clicked) {
+  background-color: #7e4896;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.letters-grid div.clicked {
+  background-color: #5b2e81 !important;
+  color: #e9e9e9 !important;
+  box-shadow: inset 0 0 8px #3f1f5a;
+}
+
+.question-box {
+  background: #f7f4fb;
+  border-radius: 18px;
+  padding: 18px;
+  font-size: 1.1rem;
+  color: #4b3a66;
+  margin-bottom: 15px;
+  text-align: center;
+  width: 100%;
+  min-height: 80px;
+  flex-shrink: 1;
+}
+
+input.answer-input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border-radius: 14px;
+  border: 2px solid #d1b2f7;
+  color: #2f3a20;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+input.answer-input:focus {
+  border-color: #7e4896;
+  box-shadow: 0 0 6px #7e4896aa;
+  outline: none;
+}
+
+.btn-submit {
+  background-color: #7e4896;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 20px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(126,72,150,0.5);
+  transition: background-color 0.3s ease;
+  width: 100%;
+  max-width: 240px;
+  flex-shrink: 0;
+}
+
+.btn-submit:disabled {
+  background-color: #ccc;
+  color: #888;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-top: 10px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.scoreboard div {
+  background: #f7f4fb;
+  padding: 12px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #7e4896;
+  text-align: center;
+  flex: 1;
+  min-width: 100px;
+}
+
+.result-message {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #4b3a66;
+  margin-top: 10px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.back-button {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-weight: 500;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  z-index: 10000;
+  transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.back-button svg {
+  width: 14px;
+  height: 14px;
+  fill: white;
+  transform: scaleX(-1);
+}
+
+
+
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+  .letters-grid div {
+    font-size: 1.4rem;
+    height: 44px;
+  }
+  .question-box {
+    font-size: 1rem;
+  }
+  .scoreboard div {
+    font-size: 0.9rem;
+  }
+  .btn-submit {
+    font-size: 1rem;
+  }
+  .result-message {
+    font-size: 0.9rem;
+  }
+}
+
+
+
+  </style>
+</head>
+<body class="letterRR">
+<button class="back-button" onclick="goBack()" aria-label="عودة">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+  </svg>
+  عودة
+</button>
+
+  <div class="container" role="main" aria-label="لعبة تحدي الحروف">
+    <div class="letters-grid" id="lettersGrid" aria-label="شبكة حروف اللعبة"></div>
+
+    <div class="question-box" id="questionBox" aria-live="polite" aria-atomic="true">اختر حرفًا لتبدأ اللعبة.</div>
+
+    <input type="text" class="answer-input" id="answerInput" placeholder="اكتب إجابتك هنا..." aria-label="حقل إدخال الإجابة" disabled />
+
+    <button class="btn-submit" id="submitBtn" disabled aria-disabled="true" aria-label="زر إرسال الإجابة">أرسل الإجابة</button>
+
+    <div class="scoreboard" aria-label="نتيجة الفريقين">
+      <div id="team1Score" aria-live="polite" aria-atomic="true">0 نقاط</div>
+      <div id="team2Score" aria-live="polite" aria-atomic="true">0 نقاط</div>
+    </div>
+
+    <div class="result-message" id="resultMessage" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+
+  <script>
+    const team1 = localStorage.getItem("team1") || "الفريق الأول";
+    const team2 = localStorage.getItem("team2") || "الفريق الثاني";
+
+    const letters = ["أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "ه", "و", "ي"];
+
+    const questionsAndAnswers = {
+      "أ": {
+        question: "اذكر أشياء تبدأ بحرف الألف وتُستخدم في الكتابة؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["أقلام", "أوراق", "أحبار", "أقلام حبر", "أقلام رصاص"]
+      },
+      "ب": {
+        question: "ما أسماء أشياء تبدأ بحرف الباء وتُستخدم في المطبخ؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["براد", "بطاطا", "بصل", "بخار"]
+      },
+      "ت": {
+        question: "اذكر أشياء تبدأ بحرف التاء وتُستخدم في البناء؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["تراب", "تربة", "تسليح", "تكسير"]
+      },
+      "ث": {
+        question: "ما أسماء حيوانات تبدأ بحرف الثاء؟ (يمكن ذكر أكثر من واحد)",
+        answers: ["ثعلب", "ثعبان", "ثور"]
+      },
+      "ج": {
+        question: "اذكر أشياء تبدأ بحرف الجيم وتُستخدم في التنظيف؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["جردل", "جافيل", "جنازير التنظيف"]
+      },
+      "ح": {
+        question: "ما أسماء أماكن تبدأ بحرف الحاء؟ (يمكن ذكر أكثر من مكان)",
+        answers: ["حيفا", "حلب", "حماة", "حديقة"]
+      },
+      "خ": {
+        question: "اذكر أشياء تبدأ بحرف الخاء وتُستخدم في الطبخ؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["خبز", "خضار", "خلاط", "خيار"]
+      },
+      "د": {
+        question: "ما أسماء أشياء تبدأ بحرف الدال وتُستخدم في الكتابة؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["دفتر", "دبوس", "دباسة", "دواسة"]
+      },
+      "ذ": {
+        question: "اذكر أشياء تبدأ بحرف الذال وتُستخدم في النقل أو الحركة؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["ذراع", "ذيل", "ذرة"]
+      },
+      "ر": {
+        question: "ما أسماء أشياء تبدأ بحرف الراء وتُستخدم في البناء؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["رصيف", "رمل", "روافع"]
+      },
+      "ز": {
+        question: "اذكر أشياء تبدأ بحرف الزاي وتُستخدم في الزراعة؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["زرع", "زيتون", "زنبق"]
+      },
+      "س": {
+        question: "ما أسماء أشياء تبدأ بحرف السين وتُستخدم في التنظيف؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["سطل", "سلك", "سيفون"]
+      },
+      "ش": {
+        question: "اذكر أشياء تبدأ بحرف الشين وتُستخدم في الطهي؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["شوك", "شواية", "شربة"]
+      },
+      "ص": {
+        question: "ما أسماء أماكن تبدأ بحرف الصاد؟ (يمكن ذكر أكثر من مكان)",
+        answers: ["صحراء", "صيدا", "صنعاء"]
+      },
+      "ض": {
+        question: "اذكر أشياء تبدأ بحرف الضاد وتُستخدم في الزراعة أو الطبيعة؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["ضرع", "ضوء", "ضفدع"]
+      },
+      "ط": {
+        question: "ما أسماء طيور تبدأ بحرف الطاء؟ (يمكن ذكر أكثر من طائر)",
+        answers: ["طائر", "طاووس", "طائر النورس"]
+      },
+      "ظ": {
+        question: "اذكر أشياء تبدأ بحرف الظاء وتُستخدم في الظل أو الضوء؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["ظل", "ظرف", "ظلال"]
+      },
+      "ع": {
+        question: "ما أسماء أشياء تبدأ بحرف العين وتُستخدم في البناء أو الأدوات؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["عصا", "عمود", "عازل"]
+      },
+      "غ": {
+        question: "اذكر أشياء تبدأ بحرف الغين وتُستخدم في الطبخ أو المنزل؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["غرفة", "غلاية", "غطاء"]
+      },
+      "ف": {
+        question: "ما أسماء فواكه تبدأ بحرف الفاء؟ (يمكن ذكر أكثر من فاكهة)",
+        answers: ["فراولة", "فلفل", "فواكه"]
+      },
+      "ق": {
+        question: "اذكر أشياء تبدأ بحرف القاف وتُستخدم في الرياضة أو اللعب؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["كرة", "قفز", "قفاز"]
+      },
+      "ك": {
+        question: "ما أسماء أشياء تبدأ بحرف الكاف وتُستخدم في الكتابة أو الدراسة؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["كتاب", "كراسة", "كيبورد"]
+      },
+      "ل": {
+        question: "اذكر أشياء تبدأ بحرف اللام وتُستخدم في الطعام أو الحياة اليومية؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["لحم", "ليمون", "لوز"]
+      },
+      "م": {
+        question: "ما أسماء أماكن تبدأ بحرف الميم؟ (يمكن ذكر أكثر من مكان)",
+        answers: ["مكتبة", "مدينة", "مستشفى"]
+      },
+      "ن": {
+        question: "اذكر أشياء تبدأ بحرف النون وتُستخدم في الطبخ أو الطبيعة؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["نعناع", "نبات", "نور"]
+      },
+      "ه": {
+        question: "ما أسماء أشياء تبدأ بحرف الهاء وتُستخدم في التنظيف أو الأدوات؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["هرم", "هواء", "هاتف"]
+      },
+      "و": {
+        question: "اذكر أشياء تبدأ بحرف الواو وتُستخدم في البناء أو الحياة اليومية؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["ورق", "وسادة", "وقود"]
+      },
+      "ي": {
+        question: "ما أسماء أيام أو كلمات تبدأ بحرف الياء؟ (يمكن ذكر أكثر من شيء)",
+        answers: ["يوم الجمعة", "يد", "يقظة"]
+      }
+    };
+
+    let currentTurn = "team1";
+    let team1Score = 0;
+    let team2Score = 0;
+    const answeredLetters = new Set();
+
+    const lettersGrid = document.getElementById("lettersGrid");
+    const questionBox = document.getElementById("questionBox");
+    const answerInput = document.getElementById("answerInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const team1ScoreBox = document.getElementById("team1Score");
+    const team2ScoreBox = document.getElementById("team2Score");
+    const resultMessage = document.getElementById("resultMessage");
+
+    team1ScoreBox.textContent = `${team1} : 0 نقاط`;
+    team2ScoreBox.textContent = `${team2} : 0 نقاط`;
+
+    letters.forEach(letter => {
+      const div = document.createElement("div");
+      div.textContent = letter;
+      div.setAttribute("tabindex", "0");
+      div.addEventListener("click", () => onLetterClick(div, letter));
+      lettersGrid.appendChild(div);
+    });
+
+    function normalizeText(text) {
+      return text.replace(/\s+/g, "").toLowerCase();
+    }
+
+    function onLetterClick(div, letter) {
+      if (answeredLetters.has(letter)) return;
+      lettersGrid.querySelectorAll("div").forEach(el => {
+        el.classList.remove("clicked");
+      });
+      div.classList.add("clicked");
+
+      const qa = questionsAndAnswers[letter];
+      questionBox.textContent = qa ? qa.question : "لا يوجد سؤال لهذا الحرف.";
+      answerInput.value = "";
+      answerInput.disabled = false;
+      answerInput.focus();
+
+      submitBtn.disabled = false;
+      submitBtn.setAttribute("aria-disabled", "false");
+      resultMessage.textContent = "";
+    }
+
+    submitBtn.addEventListener("click", () => {
+      const selectedDiv = document.querySelector(".letters-grid div.clicked");
+      if (!selectedDiv) {
+        alert("يرجى اختيار حرف أولاً.");
+        return;
+      }
+      const letter = selectedDiv.textContent;
+      const userAnswer = answerInput.value.trim();
+
+      if (!userAnswer) {
+        alert("يرجى كتابة إجابتك.");
+        return;
+      }
+
+      const correctAnswers = questionsAndAnswers[letter].answers;
+
+      const userAnswerNormalized = normalizeText(userAnswer);
+      const isCorrect = correctAnswers.some(ans => normalizeText(ans) === userAnswerNormalized);
+
+      if (isCorrect) {
+        if (currentTurn === "team1") {
+          team1Score++;
+          team1ScoreBox.textContent = `${team1} : ${team1Score} نقاط`;
+        } else {
+          team2Score++;
+          team2ScoreBox.textContent = `${team2} : ${team2Score} نقاط`;
+        }
+        resultMessage.style.color = "green";
+        resultMessage.textContent = "إجابة صحيحة! 🎉";
+      } else {
+        resultMessage.style.color = "red";
+        resultMessage.textContent = `إجابة خاطئة! الإجابات الصحيحة: ${correctAnswers.join(", ")}`;
+      }
+
+      answeredLetters.add(letter);
+      answerInput.value = "";
+      answerInput.disabled = true;
+      submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-disabled", "true");
+
+      currentTurn = currentTurn === "team1" ? "team2" : "team1";
+
+      if (answeredLetters.size === letters.length) {
+        showFinalResult();
+      } else {
+        questionBox.textContent = `دور ${currentTurn === "team1" ? team1 : team2} لاختيار حرف.`;
+        selectedDiv.classList.remove("clicked");
+      }
+    });
+
+    function showFinalResult() {
+      answerInput.style.display = "none";
+      submitBtn.style.display = "none";
+      questionBox.textContent = "انتهت اللعبة، شكرًا لمشاركتكم!";
+      if (team1Score > team2Score) {
+        resultMessage.textContent = `🎉 مبروك! الفريق الفائز هو: ${team1} بنتيجة ${team1Score} نقطة.`;
+        resultMessage.style.color = "green";
+      } else if (team2Score > team1Score) {
+        resultMessage.textContent = `🎉 مبروك! الفريق الفائز هو: ${team2} بنتيجة ${team2Score} نقطة.`;
+        resultMessage.style.color = "green";
+      } else {
+        resultMessage.textContent = "انتهت اللعبة بالتعادل! لعبة ممتعة للجميع 🎉";
+        resultMessage.style.color = "#7e4896";
+      }
+    }
+
+    questionBox.textContent = `دور ${team1} لاختيار حرف.`;
+
+    function goBack() {
+      window.location.href = "page2.html";
+    }
+  </script>
+</body>
+</html>

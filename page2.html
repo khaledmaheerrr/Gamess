@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>اختيار اللعبة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+    body.page2 {
+      background: linear-gradient(135deg, #fdf3c3, #e1d6fa, #cdf9cc);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      padding: 30px 25px;
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+      text-align: center;
+    }
+    .previous {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: black;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .title {
+      font-size: 32px;
+      color: #7e4896;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+    .group-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .group-input {
+      padding: 12px 16px;
+      font-size: 16px;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+    }
+    .select-title h3 {
+      font-size: 22px;
+      color: #4d4d4d;
+      margin-bottom: 25px;
+    }
+    .game-box {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+    .game-option-1,
+    .game-option-2 {
+      padding: 50px 20px 20px;
+      border-radius: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+    .game-option-1:hover,
+    .game-option-2:hover {
+      transform: scale(1.03);
+    }
+    .game-option-1 {
+      background-color: #d97eb6;
+      color: #fff;
+    }
+    .game-option-2 {
+      background-color: #a4d97e;
+      color: #2f3a20;
+    }
+
+    .character {
+      position: absolute;
+      top: -80px;
+      width: 160px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .character.yellow {
+      left: -30px;
+      top: -100px;
+      width: 140px;
+    }
+    .character.orange {
+      right: -30px;
+      top: -90px;
+      width: 140px;
+    }
+
+    .character img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .next-button {
+      background: #7e4896;
+      color: white;
+      font-size: 18px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(126, 72, 150, 0.5);
+    }
+    .next-button:hover {
+      background-color: #5e2f75;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .title {
+        font-size: 26px;
+      }
+      .group-input {
+        font-size: 15px;
+        padding: 10px 14px;
+      }
+      .game-option-1,
+      .game-option-2 {
+        font-size: 18px;
+        padding: 45px 16px 20px;
+      }
+      .character.yellow,
+      .character.orange {
+        width: 110px;
+        top: -80px;
+      }
+    }
+
+    /* === FIXED CHARACTER POSITIONS AND SHADOW UNDER YELLOW === */
+.character.orange,
+.character.yellow {
+  display: block !important;
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+@media (min-width: 992px) {
+  .character.yellow {
+    left: -30px;
+    width: 240px;
+    top: -130px;
+  }
+
+  .character.yellow::after {
+    content: '';
+    position: absolute;
+    width: 36%;
+    height: 18px;
+    bottom: 14px;
+    left: 34%;
+    transform: translateX(-34%);
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    filter: blur(8px);
+    z-index: -1;
+  }
+
+  .character.orange {
+    right: -40px;
+    width: 240px;
+    top: -80px;
+  }
+
+  .character.orange::after {
+    content: '';
+    position: absolute;
+    width: 36%;
+    height: 18px;
+    bottom: -12px; /* ✅ لجعل الظل تحت الكائن مباشرة */
+    left: 40%;
+    transform: translateX(-36%);
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    filter: blur(8px);
+    z-index: -1;
+  }
+}
+
+
+
+
+/* شاشات 991px وما دون */
+@media (max-width: 991px) {
+  .character.orange {
+    right: -30px;
+    width: 180px;
+    top: -80px;
+  }
+
+  .character.yellow {
+    left: -30px;
+    width: 200px;
+    top: -140px;
+  }
+
+  .character.yellow::after {
+    width: 30%;
+    height: 14px;
+    bottom: 0;
+    left: 35%;
+    transform: translateX(-35%);
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    filter: blur(7px);
+    z-index: -1;
+    content: '';
+    position: absolute;
+  }
+}
+
+/* شاشات 600px وما دون */
+@media (max-width: 600px) {
+  .character.orange {
+    right: -30px;
+    width: 140px;
+    top: -60px;
+  }
+
+  .character.yellow {
+    left: -30px;
+    width: 160px;
+    top: -100px;
+  }
+
+  .character.yellow::after {
+    width: 30%;
+    height: 12px;
+    bottom: -2px;
+    left: 33%;
+    transform: translateX(-33%);
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    filter: blur(6px);
+    z-index: -1;
+    content: '';
+    position: absolute;
+  }
+}
+
+/* شاشات صغيرة جدًا 350px */
+@media (max-width: 350px) {
+  .character.orange {
+    right: -20px;
+    width: 100px;
+    top: -40px;
+  }
+
+  .character.yellow {
+    left: -20px;
+    width: 120px;
+    top: -70px;
+  }
+
+  .character.yellow::after {
+    width: 30%;
+    height: 10px;
+    bottom: 0;
+    left: 30%;
+    transform: translateX(-30%);
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    filter: blur(5px);
+    z-index: -1;
+    content: '';
+    position: absolute;
+  }
+}
+
+  </style>
+</head>
+<body class="page2">
+  <div class="container">
+    <button class="previous" onclick="goBack()">السابق</button>
+    <h2 class="title">SMARTEST</h2>
+
+    <form class="group-form" onsubmit="return false;">
+      <input type="text" id="team1" class="group-input" placeholder="اسم المجموعة 1" required />
+      <input type="text" id="team2" class="group-input" placeholder="اسم المجموعة 2" required />
+    </form>
+
+    <div class="select-title">
+      <h3>اختر اللعبة!</h3>
+    </div>
+
+    <div class="game-box">
+      <div class="game-option-2 yelow" onclick="startGame('letter-race.html')">
+        <div class="character yellow">
+          <img src="Khaled-1.png" alt="كائن أصفر" />
+        </div>
+        سباق الحروف
+      </div>
+
+      <div class="game-option-1 purple" onclick="startGame('photo-challenge.html')">
+        <div class="character orange">
+          <img src="orange-1.png" alt="كائن برتقالي" />
+        </div>
+        تحدي الصور
+      </div>
+    </div>
+
+    <button class="next-button" onclick="startGame('letter-race.html')">التالي ➡</button>
+  </div>
+
+  <script>
+    function goBack() {
+      window.location.href = "index.html";
+    }
+
+    function startGame(targetPage) {
+      if (targetPage === "photo-challenge.html") {
+        window.location.href = targetPage;
+        return;
+      }
+      const team1 = document.getElementById("team1").value.trim();
+      const team2 = document.getElementById("team2").value.trim();
+      if (team1 && team2) {
+        localStorage.setItem("team1", team1);
+        localStorage.setItem("team2", team2);
+        window.location.href = targetPage;
+      } else {
+        alert("يرجى إدخال اسم الفريقين");
+      }
+    }
+  </script>
+</body>
+</html>
